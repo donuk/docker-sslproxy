@@ -17,7 +17,7 @@ jobs:
   docker:
     permissions:
       contents: read
-    uses: donuk/github-build-to-dockerhub/.github/workflows/docker-publish.yml@9fa18073ee8b6da38a358600f70171f029fa832f # master@2026-11-17
+    uses: donuk/github-build-to-dockerhub/.github/workflows/docker-publish.yml@8a738b12d1b0d70cc010324f2cf12f506cbe380d # master@2026-11-17
     with:
       image_name: donuk/sslproxy
       test_script: |
