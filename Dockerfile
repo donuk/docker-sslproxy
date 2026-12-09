@@ -35,7 +35,14 @@ render_caddyfile_le() {
       echo "		format console"
       echo "	}"
     fi
-    echo "	reverse_proxy $BACKEND"
+    if is_true "${WEBSOCKETS:-true}"; then
+      echo "	reverse_proxy $BACKEND {"
+      echo "		header_up Upgrade {http.request.header.Upgrade}"
+      echo "		header_up Connection {http.request.header.Connection}"
+      echo "	}"
+    else
+      echo "	reverse_proxy $BACKEND"
+    fi
     echo "}"
   } > /etc/caddy/Caddyfile
 }
@@ -59,7 +66,14 @@ render_caddyfile_selfsigned() {
       echo "		format console"
       echo "	}"
     fi
-    echo "	reverse_proxy $BACKEND"
+    if is_true "${WEBSOCKETS:-true}"; then
+      echo "	reverse_proxy $BACKEND {"
+      echo "		header_up Upgrade {http.request.header.Upgrade}"
+      echo "		header_up Connection {http.request.header.Connection}"
+      echo "	}"
+    else
+      echo "	reverse_proxy $BACKEND"
+    fi
     echo "	tls internal"
     echo "}"
   } > /etc/caddy/Caddyfile
